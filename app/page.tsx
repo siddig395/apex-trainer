@@ -1,6 +1,7 @@
 import Image from "next/image";
 import ColorBends from '@/components/Colorbends';
-
+import FaultyTerminal from '@/components/FaultyTerminal';
+import Wave from '@/components/Waves'
 
 export default function Home() {
   return (
@@ -17,18 +18,19 @@ export default function Home() {
 
       {/* Hero */}
       <header className="hero">
-        <ColorBends
-          className="z-[1] opacity-40"
-          colors={["#39ff14", "#111111", "#ffffff"]}
-          rotation={30}
-          speed={0.3}
-          scale={0.6}
-          frequency={1.4}
-          warpStrength={1.2}
-          mouseInfluence={0.1}
-          parallax={0.6}
-          noise={0.08}
-          transparent
+        <Wave
+          lineColor="#39ff14"
+          backgroundColor="transparent"
+          waveSpeedX={0.02}
+          waveSpeedY={0.01}
+          waveAmpX={40}
+          waveAmpY={20}
+          friction={0.9}
+          tension={0.01}
+          maxCursorMove={120}
+          xGap={12}
+          yGap={36}
+          className="z-[1] opacity-50"
         />
         <div className="hero-content">
           <h3>Professional Training</h3>
@@ -137,7 +139,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Contact */}
       <section id="contact" className="contact">
         <div className="container">
